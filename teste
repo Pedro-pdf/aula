@@ -1,0 +1,60 @@
+#include <stdio.h>
+
+int buscasequencial(int element, int *vet, int n){
+    for(int i = 0; i<n; i++){
+        if(vet[i] == element){
+            return i;
+        }
+    }
+    return -1;
+}
+
+int buscabinaria(int element, int *vet, int n){
+    int a = 0;
+    int b = n-1;
+
+    while(a <= b){
+        int meio = (a+b)/2;
+        if(vet[meio] == element){
+            return meio;
+        }
+
+        if(vet[meio] > element){
+            b = meio - 1;
+        }
+
+        if(vet[meio] < element){
+            a = meio + 1;
+        }
+    }
+    return -1;
+}
+
+int buscabinariarecursiva(int element, int *vet, int a, int b){
+    int meio = (a+b)/2;
+    if(b < a){
+        return -1;
+    }
+    if(vet[meio] == element){
+        return meio;
+    }
+    if(vet[meio] > element){
+        b = meio - 1;
+        return buscabinariarecursiva(element, vet, a, b);
+    }
+    if(vet[meio] < element){
+        a = meio + 1;
+        return buscabinariarecursiva(element, vet, a, b);
+    }
+}
+
+int main(void){
+    int vet[] = {1, 2, 3, 4, 5, 6, 7, 8};
+    int valor;
+
+    valor = buscabinaria(10, vet, 8);
+
+    printf("%d\n", valor);
+
+    return 0;
+}
